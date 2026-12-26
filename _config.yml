@@ -1,3 +1,84 @@
-title: Meine Website
-description: Kurze Beschreibung meiner Seite
-theme: minima
+# Grundkonfiguration für GitHub Pages & Jekyll
+# Hinweis: Änderungen an dieser Datei erfordern lokal einen Neustart von `jekyll serve`.
+
+title: "Rico Tetmeyer"
+tagline: "Entwicklung, Gestaltung & digitale Produkte"
+description: "Moderne Beispiel-Website für GitHub Pages und Jekyll – mit Portfolio, Blog, Dark Mode, responsive Design und DSGVO-freundlichem Setup ohne externe Tracker."
+lang: de
+locale: de_DE
+
+# Domain & Basis-Pfad
+# Bei eigener Domain (z. B. mit CNAME-Datei) bleibt baseurl leer ("").
+# Ohne eigene Domain setzt GitHub Pages den Repo-Namen automatisch beim Build.
+url: "https://ricotetmeyer.de"
+baseurl: ""
+
+# Beispiel-Profil (hier eigene Angaben eintragen)
+author:
+  name: "Rico Tetmeyer"
+  role: "Softwareentwickler & Web-Enthusiast"
+  location: "Deutschland"
+  email: "hallo@example.com"
+  status: "Offen für spannende Projekte"
+  bio: "Ich entwickle schnelle, zugängliche Websites und wartbare Software – klar strukturiert, langlebig und ohne unnötigen Ballast."
+
+# Social-Links (leere Einträge werden automatisch ausgeblendet)
+social:
+  github: "https://github.com/HerrTete"
+  linkedin: ""
+  mastodon: ""
+  email: "mailto:hallo@example.com"
+
+# GitHub Pages kompatible Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Markdown- & Build-Einstellungen
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+permalink: /blog/:year/:month/:day/:title/
+
+# Eigene Collections (Portfolio-Projekte)
+collections:
+  projects:
+    output: true
+    permalink: /projekte/:name/
+
+# Standard-Layouts & -Werte
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Rico Tetmeyer"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+  - scope:
+      path: ""
+    values:
+      layout: "page"
+
+# Feed-Konfiguration
+feed:
+  path: feed.xml
+  excerpt_only: false
+
+# Dateien, die nicht in die fertige Website (_site) kopiert werden
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - .gitignore
+  - .github
+  - vendor
+  - node_modules
