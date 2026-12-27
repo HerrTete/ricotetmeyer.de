@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'la' }}" data-theme="light">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <div class="site-wrapper">
+    {% include header.html %}
+    <main id="main-content" class="site-main" tabindex="-1">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+  </div>
+
+  <div class="lightbox" data-lightbox hidden aria-modal="true" role="dialog" aria-label="Image preview">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close">
+      {% include icon.html name='x' size=24 %}
+    </button>
+    <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="Previous">
+      {% include icon.html name='arrow-left' size=22 %}
+    </button>
+    <figure class="lightbox-figure">
+      <img data-lightbox-img src="" alt="">
+      <figcaption data-lightbox-caption></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="Next">
+      {% include icon.html name='arrow-right' size=22 %}
+    </button>
+  </div>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

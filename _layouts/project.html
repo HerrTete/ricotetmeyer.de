@@ -1,0 +1,78 @@
+---
+layout: default
+---
+
+<article>
+  <header class="page-hero">
+    <div class="container article-header-wrap">
+      <a class="back-link" href="{{ '/ipsum/' | relative_url }}">
+        {% include icon.html name='arrow-left' size=15 %} Ipsum
+      </a>
+      <div class="card-meta">
+        <span class="badge">{{ page.category | default: 'Lorem' }}</span>
+        {%- if page.year -%}
+          <span class="meta-text">{{ page.year }}</span>
+        {%- endif -%}
+      </div>
+      <h1 class="page-title">{{ page.title }}</h1>
+      {%- if page.summary -%}
+        <p class="page-subtitle">{{ page.summary }}</p>
+      {%- endif -%}
+    </div>
+  </header>
+
+  {%- if page.image -%}
+    <div class="container">
+      <figure class="detail-hero-media">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" width="1400" height="900">
+      </figure>
+    </div>
+  {%- endif -%}
+
+  <div class="section section-page">
+    <div class="container project-detail-grid">
+      <aside class="project-facts">
+        <dl>
+          <div>
+            <dt>Annus</dt>
+            <dd>{{ page.year | default: '2026' }}</dd>
+          </div>
+          <div>
+            <dt>Genus</dt>
+            <dd>{{ page.category | default: 'Lorem' }}</dd>
+          </div>
+          <div>
+            <dt>Cliens</dt>
+            <dd>{{ page.client | default: 'Dolor Sit' }}</dd>
+          </div>
+          <div>
+            <dt>Locus</dt>
+            <dd>{{ page.location | default: 'Consectetur' }}</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="prose">
+        {{ content }}
+      </div>
+    </div>
+
+    {%- assign sorted_projects = site.projects | sort: "order" -%}
+    <div class="container">
+      <div class="detail-divider"></div>
+      <div class="section-header section-header-row">
+        <h2 class="section-title">Alia opera</h2>
+        <a class="text-link" href="{{ '/ipsum/' | relative_url }}">
+          Omnia {% include icon.html name='arrow-right' size=15 %}
+        </a>
+      </div>
+      <div class="grid grid-3">
+        {%- for item in sorted_projects -%}
+          {%- if item.url != page.url -%}
+            {% include project-card.html project=item %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,46 @@
+<a class="skip-link" href="#main-content">Lorem ipsum</a>
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}">
+      <span class="brand-mark" aria-hidden="true">{{ site.brand.monogram }}</span>
+      <span class="brand-text">{{ site.title }}</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {%- for item in site.data.navigation.main -%}
+          {%- assign is_active = false -%}
+          {%- if item.url == '/' -%}
+            {%- if page.url == '/' or page.url == '/index.html' -%}
+              {%- assign is_active = true -%}
+            {%- endif -%}
+          {%- else -%}
+            {%- if page.url contains item.url -%}
+              {%- assign is_active = true -%}
+            {%- endif -%}
+          {%- endif -%}
+          <li>
+            <a class="nav-link{% if is_active %} is-active{% endif %}"
+               href="{{ item.url | relative_url }}"
+               {% if is_active %}aria-current="page"{% endif %}>
+              {{ item.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+        <span class="theme-icon-light">{% include icon.html name='moon' size=18 %}</span>
+        <span class="theme-icon-dark">{% include icon.html name='sun' size=18 %}</span>
+      </button>
+
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+        <span class="menu-icon-open">{% include icon.html name='menu' size=20 %}</span>
+        <span class="menu-icon-close">{% include icon.html name='x' size=20 %}</span>
+      </button>
+    </div>
+  </div>
+</header>

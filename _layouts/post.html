@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign read_time = words | divided_by: 180 -%}
+{%- if read_time < 1 -%}{%- assign read_time = 1 -%}{%- endif -%}
+
+<article>
+  <header class="page-hero">
+    <div class="container article-header-wrap">
+      <a class="back-link" href="{{ '/dolor/' | relative_url }}">
+        {% include icon.html name='arrow-left' size=15 %} Dolor
+      </a>
+      <div class="card-meta">
+        {%- if page.categories.size > 0 -%}
+          <span class="badge">{{ page.categories | first }}</span>
+        {%- endif -%}
+        <span class="meta-text">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
+        </span>
+        <span class="meta-text">{{ read_time }} min</span>
+      </div>
+      <h1 class="page-title">{{ page.title }}</h1>
+      {%- if page.description -%}
+        <p class="page-subtitle">{{ page.description }}</p>
+      {%- endif -%}
+    </div>
+  </header>
+
+  {%- if page.image -%}
+    <div class="container">
+      <figure class="detail-hero-media">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" width="1400" height="900">
+      </figure>
+    </div>
+  {%- endif -%}
+
+  <div class="section section-page">
+    <div class="container">
+      <div class="prose prose-narrow">
+        {{ content }}
+      </div>
+
+      <nav class="detail-nav prose-narrow" aria-label="Pagination">
+        {%- if page.previous -%}
+          <a class="detail-nav-link" href="{{ page.previous.url | relative_url }}">
+            <span class="meta-text">&larr; Lorem</span>
+            <span>{{ page.previous.title }}</span>
+          </a>
+        {%- else -%}
+          <span></span>
+        {%- endif -%}
+        {%- if page.next -%}
+          <a class="detail-nav-link detail-nav-next" href="{{ page.next.url | relative_url }}">
+            <span class="meta-text">Ipsum &rarr;</span>
+            <span>{{ page.next.title }}</span>
+          </a>
+        {%- endif -%}
+      </nav>
+    </div>
+  </div>
+</article>

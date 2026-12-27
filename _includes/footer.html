@@ -1,0 +1,59 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="site-brand" href="{{ '/' | relative_url }}">
+          <span class="brand-mark" aria-hidden="true">{{ site.brand.monogram }}</span>
+          <span class="brand-text">{{ site.title }}</span>
+        </a>
+        <p class="footer-summary">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <div class="social-links" aria-label="Links">
+          <a href="{{ site.social.github }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            {% include icon.html name='github' size=18 %}
+          </a>
+          <a href="{{ site.social.linkedin }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            {% include icon.html name='linkedin' size=18 %}
+          </a>
+          <a href="{{ site.social.email }}" class="social-link" aria-label="Mail">
+            {% include icon.html name='mail' size=18 %}
+          </a>
+          <a href="{{ '/feed.xml' | relative_url }}" class="social-link" aria-label="RSS">
+            {% include icon.html name='rss' size=16 %}
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Lorem</h2>
+        <ul class="footer-links">
+          {%- for item in site.data.navigation.footer_primary -%}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Ipsum</h2>
+        <ul class="footer-links">
+          {%- for item in site.data.navigation.footer_secondary -%}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Dolor</h2>
+        <ul class="footer-links footer-meta">
+          <li>{{ site.brand.location }}</li>
+          <li><a href="mailto:{{ site.brand.email }}">{{ site.brand.email }}</a></li>
+          <li>{{ site.brand.phone }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ site.title }} — Lorem ipsum dolor sit amet.</p>
+      <p class="footer-note">Consectetur adipiscing elit · Sed do eiusmod tempor</p>
+    </div>
+  </div>
+</footer>
